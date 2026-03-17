@@ -1,0 +1,208 @@
+update_news called with 100 items
+filter_news called with category 'TOUT', articles: 100
+filtered_articles: 100
+update_news called with 100 items
+filter_news called with category 'TOUT', articles: 100
+filtered_articles: 100
+update_news called with 100 items
+First article title: 'Trump promises cheaper gas from a refinery that hasn’t broken ground as rising oil threatens Bitcoin'
+filter_news called with category 'TOUT', articles: 100
+filtered_articles: 100
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 75 items
+First article title: 'Form 144 STOKE THERAPEUTICS INC For: 14 March'
+filter_news called with category 'TOUT', articles: 75
+filtered_articles: 75
+update_news called with 76 items
+First article title: 'Breaking: US strikes military targets on Kharg Island – Iran’s main oil hub'
+filter_news called with category 'TOUT', articles: 76
+filtered_articles: 76
+update_news called with 77 items
+First article title: 'Cooper, Guidewire Software CFO, sells $755k in shares'
+filter_news called with category 'TOUT', articles: 77
+filtered_articles: 77
+filter_news called with category 'FED', articles: 77
+filtered_articles: 10
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Oil price back above $100 despite deal to release record amount of reserves'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 44 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 39
+filtered_articles: 39
+filter_news called with category 'FED', articles: 39
+filtered_articles: 7
+filter_news called with category 'DEVISES', articles: 39
+filtered_articles: 1
+filter_news called with category 'FED', articles: 39
+filtered_articles: 7
+filter_news called with category 'GUERRE', articles: 39
+filtered_articles: 20
+filter_news called with category 'OR', articles: 39
+filtered_articles: 4
+filter_news called with category 'GUERRE', articles: 39
+filtered_articles: 20
+filter_news called with category 'MACRO', articles: 39
+filtered_articles: 5
+filter_news called with category 'TOUT', articles: 39
+filtered_articles: 39
+filter_news called with category 'FED', articles: 39
+filtered_articles: 7
+filter_news called with category 'DEVISES', articles: 39
+filtered_articles: 1
+update_news called with 44 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 39
+filtered_articles: 39
+update_news called with 44 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 39
+filtered_articles: 39
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+filter_news called with category 'FED', articles: 41
+filtered_articles: 8
+filter_news called with category 'DEVISES', articles: 41
+filtered_articles: 1
+filter_news called with category 'GUERRE', articles: 41
+filtered_articles: 22
+filter_news called with category 'GUERRE', articles: 41
+filtered_articles: 22
+filter_news called with category 'GUERRE', articles: 41
+filtered_articles: 22
+filter_news called with category 'MACRO', articles: 41
+filtered_articles: 5
+filter_news called with category 'GUERRE', articles: 41
+filtered_articles: 22
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 45 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 41
+filtered_articles: 41
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+filter_news called with category 'FED', articles: 45
+filtered_articles: 8
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 48 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 45
+filtered_articles: 45
+update_news called with 47 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 44
+filtered_articles: 44
+update_news called with 47 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 44
+filtered_articles: 44
+update_news called with 47 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 44
+filtered_articles: 44
+update_news called with 47 items
+First article title: 'Starmer to set out support plan for heating oil costs'
+filter_news called with category 'TOUT', articles: 44
+filtered_articles: 44

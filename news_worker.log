@@ -1,0 +1,15 @@
+[2026-03-13T08:33:59.361373] NewsWorker started
+[2026-03-13T08:34:05.541640] Fetched 205 unique articles
+[2026-03-13T08:34:40.306230] NewsWorker started
+[2026-03-13T08:34:46.421322] Fetched 205 unique articles
+[2026-03-13T08:35:22.116136] NewsWorker started
+[2026-03-13T08:35:28.888841] Fetched 205 unique articles
+[2026-03-13T08:35:28.891258] Emitted news_received signal (untranslated)
+[2026-03-13T08:35:28.891951] Exception in NewsWorker: name 'threading' is not defined
+[2026-03-13T08:35:28.897055] on_news called: 100 items
+[2026-03-13T08:35:28.898122] update_news called: 100 items
+[2026-03-13T08:35:48.211107] NewsWorker started
+[2026-03-13T08:35:54.684380] Fetched 205 unique articles
+[2026-03-13T08:35:54.689440] Emitted news_received signal (untranslated)
+[2026-03-13T08:35:54.690305] on_news called: 100 items
+[2026-03-13T08:35:54.692480] update_news called: 100 items

@@ -1,0 +1,6 @@
+python-dotenv
+requests
+PyQt5
+pyqtgraph
+colorama
+yfinance
