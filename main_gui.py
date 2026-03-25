@@ -36,9 +36,12 @@ class DataWorker(QThread):
         self.pairs = pairs
         self.running = True
         self.sym_map = {
-            "EUR/USD": "EURUSD=X", "EUR/JPY": "EURJPY=X", "XAU/USD": "GC=F",
-            "GBP/USD": "GBPUSD=X", "CAD/USD": "CADUSD=X", "CHF/USD": "CHFUSD=X",
-            "BTC/USD": "BTC-USD", "ETH/USD": "ETH-USD"
+            "EUR/USD": "EURUSD=X",
+            "USD/JPY": "JPY=X",
+            "GBP/USD": "GBPUSD=X",
+            "AUD/USD": "AUDUSD=X",
+            "XAU/USD": "GC=F",
+            "NAS100/USD": "NQ=F",
         }
 
     def run(self):
@@ -121,8 +124,9 @@ class NewsWorker(QThread):
         # Refresh cadence for news: every 5 minutes
         feeds = [
             ("https://www.aljazeera.com/xml/rss/all.xml", "Al Jazeera"),
-            ("https://www.reuters.com/rssFeed/topNews", "Reuters"),
-            ("https://finance.yahoo.com/news/rssindex", "Yahoo Finance News"),
+            ("http://rss.cnn.com/rss/edition.rss", "CNN"),
+            ("https://feeds.bloomberg.com/markets/news.rss", "Bloomberg"),
+            ("https://nitter.net/ForexLive/rss", "X (ForexLive)"),
         ]
 
         while True:
@@ -271,11 +275,17 @@ class OrderBookWidget(QWidget):
         self.symbol = symbol
         self.last_price = 0
         self.reference_price = 1.0850
-        if "JPY" in symbol: self.reference_price = 162.50
+        if "JPY" in symbol: self.reference_price = 151.50
         if "XAU" in symbol: self.reference_price = 2150.00
+        if "NAS100" in symbol: self.reference_price = 19500.00
         
         self.config = {
-            "EUR/USD": (0.0001, 100, 2000), "EUR/JPY": (0.01, 100, 2000), "XAU/USD": (0.10, 1, 200)
+            "EUR/USD": (0.0001, 100, 2000),
+            "USD/JPY": (0.01, 100, 2000),
+            "GBP/USD": (0.0001, 100, 2200),
+            "AUD/USD": (0.0001, 100, 2200),
+            "XAU/USD": (0.10, 1, 200),
+            "NAS100/USD": (1.0, 1, 100),
         }
         self.asset_cfg = self.config.get(symbol, (0.0001, 10, 100))
         self.init_ui()
@@ -386,7 +396,13 @@ class OrderBookWidget(QWidget):
         max_total = data[-1][2]
         for i, (p, v, t) in enumerate(data):
             # Price
-            item_p = QTableWidgetItem(f"{p:{'9.4f'}}")
+            if "NAS100" in self.symbol:
+                price_txt = f"{p:,.2f}"
+            elif "JPY" in self.symbol:
+                price_txt = f"{p:,.3f}"
+            else:
+                price_txt = f"{p:,.4f}"
+            item_p = QTableWidgetItem(price_txt)
             item_p.setForeground(QColor(color))
             item_p.setTextAlignment(Qt.AlignLeft | Qt.AlignVCenter)
             
@@ -695,6 +711,81 @@ class ConverterWidget(QWidget):
 
     def update_rates(self, data=None): pass
 
+
+class MarketSessionsMapWidget(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.cards = {}
+        self.init_ui()
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.refresh_clock)
+        self.timer.start(1000)
+        self.refresh_clock()
+
+    def init_ui(self):
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(10)
+
+        title = QLabel("🌍 Map Monde • Centres Financiers (UTC-4 New York)")
+        title.setStyleSheet("color:#f0b90b; font-size:16px; font-weight:bold;")
+        layout.addWidget(title)
+
+        subtitle = QLabel("Sessions affichées: London, New York, Tokyo + horaires d'ouverture/fermeture en UTC-4.")
+        subtitle.setStyleSheet("color:#9aa4ad; font-size:11px;")
+        layout.addWidget(subtitle)
+
+        map_zone = QLabel(
+            "┌──────────────────────────── WORLD MAP (stylisé) ────────────────────────────┐\n"
+            "│   [NEW YORK]                [LONDON]                          [TOKYO]       │\n"
+            "│        ●                         ●                                ●          │\n"
+            "│     Americas                 Europe                             Asia         │\n"
+            "└───────────────────────────────────────────────────────────────────────────────┘"
+        )
+        map_zone.setStyleSheet(
+            "background:#050505; color:#d6d6d6; border:1px solid #222; padding:12px; font-family:Consolas; font-size:12px;"
+        )
+        map_zone.setAlignment(Qt.AlignLeft | Qt.AlignTop)
+        layout.addWidget(map_zone)
+
+        cards_row = QHBoxLayout()
+        cards_row.setSpacing(10)
+        for city, open_t, close_t in [
+            ("New York", "08:00", "17:00"),
+            ("London", "03:00", "12:00"),
+            ("Tokyo", "20:00", "05:00"),
+        ]:
+            card = QLabel()
+            card.setStyleSheet("background:#090909; border:1px solid #1f1f1f; padding:10px; color:#FFFFFF;")
+            card.setAlignment(Qt.AlignLeft | Qt.AlignTop)
+            self.cards[city] = {"label": card, "open": open_t, "close": close_t}
+            cards_row.addWidget(card, 1)
+        layout.addLayout(cards_row)
+
+    def is_open(self, now_hhmm, open_t, close_t):
+        cur = int(now_hhmm.replace(":", ""))
+        opn = int(open_t.replace(":", ""))
+        cls = int(close_t.replace(":", ""))
+        if opn <= cls:
+            return opn <= cur < cls
+        return cur >= opn or cur < cls
+
+    def refresh_clock(self):
+        now_utc = datetime.now(timezone.utc)
+        ny_time = now_utc - timedelta(hours=4)
+        hhmm = ny_time.strftime("%H:%M")
+        for city, cfg in self.cards.items():
+            status_open = self.is_open(hhmm, cfg["open"], cfg["close"])
+            status = "🟢 OPEN" if status_open else "🔴 CLOSED"
+            color = "#0ecb81" if status_open else "#f6465d"
+            cfg["label"].setText(
+                f"<b style='font-size:14px'>{city}</b><br>"
+                f"Local Ref (UTC-4): <b>{hhmm}</b><br>"
+                f"Open: {cfg['open']} UTC-4<br>"
+                f"Close: {cfg['close']} UTC-4<br>"
+                f"<b style='color:{color}'>{status}</b>"
+            )
+
 class FinanceDeskApp(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -702,7 +793,14 @@ class FinanceDeskApp(QMainWindow):
         self.resize(1200, 900)
         self.setStyleSheet(f"background-color: {COLOR_BG}; color: {COLOR_TEXT};")
         
-        self.pairs = [("EUR", "USD"), ("EUR", "JPY"), ("XAU", "USD")]
+        self.pairs = [
+            ("EUR", "USD"),
+            ("USD", "JPY"),
+            ("GBP", "USD"),
+            ("AUD", "USD"),
+            ("XAU", "USD"),
+            ("NAS100", "USD"),
+        ]
         self.init_ui()
         
         self.data_worker = DataWorker(self.pairs)
@@ -738,6 +836,9 @@ class FinanceDeskApp(QMainWindow):
             w = OrderBookWidget(sym)
             self.tabs.addTab(w, sym)
             self.ob_widgets[sym] = w
+
+        self.global_map_widget = MarketSessionsMapWidget()
+        self.tabs.addTab(self.global_map_widget, "Global Map")
             
         # News Feed Tab
         news_tab_widget = QWidget()
@@ -782,7 +883,7 @@ class FinanceDeskApp(QMainWindow):
         keywords = ["FED", "inflation", "interest rate", "gold", "XAU", 
                     "forex", "EUR", "USD", "JPY", "war", "oil", "recession", 
                     "GDP", "CPI", "NFP", "central bank", "ECB", "BOJ", 
-                    "tariff", "trade war"]
+                    "tariff", "trade war", "nasdaq", "nas100", "indices"]
         
         # Keywords to exclude
         exclude = ["sport", "people", "disney", "entertainment", "hollywood", "celebrity"]
@@ -846,11 +947,18 @@ class FinanceDeskApp(QMainWindow):
                         time_str = ""
 
             # Format the news item
+            url = n.get("url") or ""
+            link_html = (
+                f"<a href='{url}' style='color:#4ea1ff;'>Ouvrir la source</a>"
+                if url
+                else "<span style='color:#666;'>Source indisponible</span>"
+            )
             html = f"""
                 <div style='margin: 0 0 12px 0; padding: 4px 0;'>
                     <span style='color: #848e9c; font-size: 10px;'>{time_str} • {source}</span><br>
                     <b style='color: #f0b90b; font-size: 13px;'>{title}</b><br>
                     <p style='color: #FFFFFF; font-size: 11px; margin: 4px 0 0 0; line-height: 1.25;'>{description}</p>
+                    <p style='margin: 4px 0 0 0; font-size: 11px;'>{link_html}</p>
                     <hr style='border: 1px solid #222; margin: 6px 0 0 0;'>
                 </div>
             """
